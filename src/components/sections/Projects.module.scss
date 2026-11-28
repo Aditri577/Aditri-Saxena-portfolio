@@ -3,7 +3,7 @@
 
 .projects {
   padding: $section-padding 0;
-  background: $color-bg-alt;
+  background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%);
 }
 
 .header {

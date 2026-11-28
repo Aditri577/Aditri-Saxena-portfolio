@@ -3,7 +3,7 @@
 
 .achievements {
   padding: $section-padding 0;
-  background: $color-bg-alt;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
 }
 
 .header {

@@ -173,3 +173,224 @@
     transition: width 0.1s linear;
   }
 }
+
+// ── Mode Switcher Dropdown ───────────────────────────────
+.themeContainer {
+  position: relative;
+}
+
+.themeToggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  color: var(--text);
+  font-family: $font-mono;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: all $transition-normal;
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px var(--accent-10);
+  }
+}
+
+.modeIconText {
+  font-size: 13px;
+  line-height: 1;
+}
+
+.modeText {
+  font-size: 11px;
+  color: var(--text);
+
+  strong {
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+.modeChevron {
+  color: var(--muted);
+  transition: transform 0.25s ease;
+
+  &.chevronOpen {
+    transform: rotate(180deg);
+  }
+}
+
+.themeDropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 250px;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.16), 0 0 24px var(--accent-10);
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 1000;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: dropIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dropdownHeader {
+  font-family: $font-mono;
+  font-size: 9.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 6px 10px 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+.themeOption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: var(--accent-10);
+    border-color: var(--accent-20);
+  }
+
+  &.active {
+    background: var(--accent-10);
+    border-color: var(--accent);
+
+    .themeOptionName {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  }
+}
+
+.themeDualDot {
+  font-size: 16px;
+  line-height: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.themeOptionText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.themeOptionName {
+  font-family: $font-mono;
+  font-size: 11px;
+  color: var(--text);
+  letter-spacing: 0.04em;
+}
+
+.themeOptionDesc {
+  font-family: $font-body;
+  font-size: 9.5px;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.themeCheck {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+// ── Mobile Mode Section ──────────────────────────────────
+.mobileThemeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  margin-top: $spacing-5;
+  padding-top: $spacing-4;
+  border-top: 1px solid var(--border);
+  width: 100%;
+  max-width: 290px;
+}
+
+.mobileThemeHeader {
+  font-family: $font-mono;
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.mobileThemeGrid {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.mobileThemeBtn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  color: var(--text);
+  font-family: $font-mono;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &.active {
+    border-color: var(--accent);
+    background: var(--accent-10);
+    color: var(--accent);
+    font-weight: 600;
+  }
+}
+
+.mobileModeIcon {
+  font-size: 12px;
+  line-height: 1;
+}
+
+@keyframes dropIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

@@ -36,6 +36,21 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('aditri-portfolio-theme');
+                  if (saved !== 'original' && saved !== 'beige') {
+                    saved = 'beige';
+                  }
+                  document.documentElement.setAttribute('data-theme', saved);
+                } catch(e) {}
+              })();
+            `,
+          }}
+        />
       </head>
       <body>
         <LenisProvider />

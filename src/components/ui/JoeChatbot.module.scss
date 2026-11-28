@@ -14,19 +14,19 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 18px;
+  padding: 10px 16px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #101524 0%, #080c16 100%);
-  border: 1.5px solid rgba(250, 189, 47, 0.45);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(250, 189, 47, 0.2);
-  color: #fff;
+  background: var(--chat-trigger-bg);
+  border: 1.5px solid var(--chat-trigger-border);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12), 0 0 16px var(--accent-10);
+  color: var(--chat-trigger-color);
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
   &:hover {
     transform: translateY(-3px) scale(1.02);
-    border-color: #fabd2f;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 28px rgba(250, 189, 47, 0.35);
+    border-color: var(--accent);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18), 0 0 20px var(--accent-20);
   }
 }
 
@@ -34,13 +34,13 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: rgba(250, 189, 47, 0.15);
-  border: 1.5px solid rgba(250, 189, 47, 0.4);
+  background: var(--accent-10);
+  border: 1.5px solid var(--accent-30);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 0 12px rgba(250, 189, 47, 0.3);
+  box-shadow: 0 0 12px var(--accent-20);
 }
 
 .botAvatarImg {
@@ -61,7 +61,7 @@
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #fabd2f;
+  color: var(--chat-trigger-color);
   line-height: 1.1;
 }
 
@@ -69,7 +69,7 @@
   font-family: $font-mono;
   font-size: 9px;
   letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.6);
+  color: var(--muted);
   text-transform: uppercase;
 }
 
@@ -77,8 +77,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #00ff88;
-  box-shadow: 0 0 8px #00ff88;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 8px var(--accent-secondary);
 }
 
 // ── Chat Modal Window ─────────────────────────────────────
@@ -90,11 +90,11 @@
   max-width: calc(100vw - 32px);
   height: min(490px, calc(100vh - 120px));
   border-radius: 18px;
-  background: rgba(8, 12, 20, 0.96);
+  background: var(--chat-window-bg);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(250, 189, 47, 0.35);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(250, 189, 47, 0.15);
+  border: 1.5px solid var(--border);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2), 0 0 24px var(--accent-10);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -114,8 +114,8 @@
 
 .chatHeader {
   padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.03);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--chat-header-bg);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -130,7 +130,7 @@
     margin: 0;
     font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    color: var(--chat-header-text);
     display: flex;
     align-items: center;
     gap: 6px;
@@ -138,8 +138,8 @@
     span {
       font-size: 10px;
       font-family: $font-mono;
-      color: #fabd2f;
-      background: rgba(250, 189, 47, 0.12);
+      color: var(--chat-header-tag);
+      background: var(--chat-header-tag-bg);
       padding: 2px 6px;
       border-radius: 4px;
     }
@@ -149,7 +149,7 @@
 .subtext {
   font-family: $font-mono;
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--muted);
   margin: 2px 0 0;
 }
 
@@ -157,8 +157,8 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(250, 189, 47, 0.15);
-  border: 1px solid rgba(250, 189, 47, 0.35);
+  background: var(--accent-10);
+  border: 1px solid var(--accent-30);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -168,15 +168,15 @@
 .closeBtn {
   background: none;
   border: none;
-  color: rgba(255, 255, 255, 0.5);
+  color: var(--muted);
   cursor: pointer;
   padding: 4px;
   border-radius: 6px;
   transition: all 0.2s ease;
 
   &:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    background: var(--accent-10);
   }
 }
 
@@ -188,12 +188,13 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  background: var(--chat-msg-list-bg);
 
   &::-webkit-scrollbar {
     width: 4px;
   }
   &::-webkit-scrollbar-thumb {
-    background: rgba(250, 189, 47, 0.2);
+    background: var(--accent-20);
     border-radius: 99px;
   }
 }
@@ -208,10 +209,10 @@
     flex-direction: row-reverse;
 
     .bubble {
-      background: linear-gradient(135deg, #438bff 0%, #3069c9 100%);
-      color: #ffffff;
+      background: var(--chat-bubble-user);
+      color: var(--chat-bubble-user-text);
       border-radius: 14px 14px 2px 14px;
-      border: 1px solid rgba(67, 139, 255, 0.3);
+      box-shadow: 0 4px 12px var(--accent-20);
     }
 
     .time {
@@ -223,10 +224,11 @@
     align-self: flex-start;
 
     .bubble {
-      background: rgba(255, 255, 255, 0.05);
-      color: #e5edff;
+      background: var(--chat-bubble-joe);
+      color: var(--chat-bubble-joe-text);
       border-radius: 14px 14px 14px 2px;
-      border: 1px solid rgba(250, 189, 47, 0.2);
+      border: 1px solid var(--chat-bubble-joe-border);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
     }
   }
 }
@@ -235,8 +237,8 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: rgba(250, 189, 47, 0.15);
-  border: 1px solid rgba(250, 189, 47, 0.3);
+  background: var(--accent-10);
+  border: 1px solid var(--accent-30);
   overflow: hidden;
   flex-shrink: 0;
   margin-top: 4px;
@@ -261,18 +263,19 @@
 .time {
   font-family: $font-mono;
   font-size: 9px;
-  color: rgba(255, 255, 255, 0.4);
+  color: var(--muted);
   margin-top: 4px;
   align-self: flex-end;
 }
 
 // ── Quick Suggested Prompts ───────────────────────────────
 .quickSuggestions {
-  padding: 0 16px 10px;
+  padding: 8px 16px 12px;
   display: flex;
   gap: 6px;
   overflow-x: auto;
   scrollbar-width: none;
+  background: var(--chat-suggestions-bg);
 
   &::-webkit-scrollbar {
     display: none;
@@ -280,19 +283,21 @@
 
   button {
     white-space: nowrap;
-    padding: 5px 10px;
+    padding: 6px 12px;
     border-radius: 999px;
-    background: rgba(250, 189, 47, 0.08);
-    border: 1px solid rgba(250, 189, 47, 0.25);
-    color: #fabd2f;
+    background: var(--chat-sugg-btn-bg);
+    border: 1px solid var(--chat-sugg-btn-border);
+    color: var(--chat-sugg-btn-color);
     font-size: 11px;
     font-family: $font-mono;
     cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     transition: all 0.2s ease;
 
     &:hover {
-      background: rgba(250, 189, 47, 0.18);
-      border-color: #fabd2f;
+      background: var(--accent-10);
+      border-color: var(--accent);
+      transform: translateY(-1px);
     }
   }
 }
@@ -300,41 +305,41 @@
 // ── Input Form ────────────────────────────────────────────
 .chatInputForm {
   padding: 12px 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border);
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--chat-form-bg);
 }
 
 .inputField {
   flex: 1;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--chat-input-bg);
+  border: 1px solid var(--chat-input-border);
   border-radius: 10px;
-  padding: 9px 12px;
-  color: #fff;
+  padding: 10px 14px;
+  color: var(--chat-input-text);
   font-size: 13px;
   outline: none;
   transition: border-color 0.2s ease;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.35);
+    color: var(--muted);
   }
 
   &:focus {
-    border-color: #fabd2f;
-    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-20);
   }
 }
 
 .sendBtn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   border: none;
-  background: #fabd2f;
-  color: #05070b;
+  background: var(--chat-send-bg);
+  color: var(--chat-send-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -343,7 +348,7 @@
 
   &:hover {
     transform: scale(1.05);
-    background: #ffcc4d;
+    filter: brightness(1.1);
   }
 
   &:disabled {

@@ -57,10 +57,10 @@
 
 // ── Card surface ─────────────────────────────────────────
 @mixin card {
-  background: rgba(255, 255, 255, 0.025);
-  border: 1px solid $color-border;
-  border-radius: 12px;
-  backdrop-filter: blur(8px);
+  background: var(--surface-card, #ffffff);
+  border: 1px solid var(--border, rgba(160, 135, 110, 0.22));
+  border-radius: 14px;
+  box-shadow: var(--card-shadow, 0 10px 30px rgba(0, 0, 0, 0.04));
 }
 
 // ── Transition presets ────────────────────────────────────

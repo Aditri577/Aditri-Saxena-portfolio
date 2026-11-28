@@ -2,21 +2,21 @@
 // BEYOND THE SIGNAL — Design Tokens
 // ============================================================
 
-// ── Colors ────────────────────────────────────────────────
-$color-bg:        #05070b;
-$color-bg-alt:    #080b12;
-$color-surface:   #0c1018;
-$color-border:    rgba(199, 232, 255, 0.08);
-$color-border-active: rgba(67, 139, 255, 0.5);
+// ── Dynamic Multi-Theme Variables ───────────────────────────
+$color-bg:            var(--bg);
+$color-bg-alt:        var(--bg-alt);
+$color-surface:       var(--surface);
+$color-border:        var(--border);
+$color-border-active: var(--border-active);
 
-$color-text:      #e8f0ff;
-$color-muted:     rgba(199, 232, 255, 0.45);
-$color-ice:       #c7e8ff;
+$color-text:          var(--text);
+$color-muted:         var(--muted);
+$color-ice:           var(--ice);
 
-// Colors
-$color-blue:   #438bff;   // primary accent
-$color-violet: #8270ff;   // secondary accent
-$color-red:    #ff4b6e;   // live / status dot
+// Accents
+$color-blue:          var(--accent);
+$color-violet:        var(--accent-secondary);
+$color-red:           #f43f5e;
 
 // ── Typography ────────────────────────────────────────────
 $font-heading: 'Space Grotesk', system-ui, sans-serif;

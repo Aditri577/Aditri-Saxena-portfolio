@@ -3,7 +3,7 @@
 
 .about {
   padding: $section-padding 0;
-  background: linear-gradient(180deg, $color-bg 0%, $color-bg-alt 100%);
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-alt) 100%);
 }
 
 .inner {
