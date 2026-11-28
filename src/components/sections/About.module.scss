@@ -1,0 +1,183 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.about {
+  padding: $section-padding 0;
+  background: linear-gradient(180deg, $color-bg 0%, $color-bg-alt 100%);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: $spacing-24;
+  align-items: center;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    gap: $spacing-12;
+  }
+}
+
+.imageSide {
+  position: relative;
+}
+
+.imageWrap {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 3/4;
+  max-width: 400px;
+  border: 1px solid $color-border;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+
+  @include tablet-down {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  display: block;
+  filter: saturate(1.05) contrast(1.02);
+}
+
+.imageOverlay {
+  @include absolute-fill;
+  background: linear-gradient(
+    180deg,
+    transparent 55%,
+    rgba($color-bg, 0.65) 100%
+  );
+}
+
+.imageBadge {
+  position: absolute;
+  bottom: $spacing-5;
+  left: $spacing-5;
+  right: $spacing-5;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  span {
+    font-family: $font-mono;
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: $color-muted;
+  }
+
+  strong {
+    font-family: $font-mono;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: $color-ice;
+    font-weight: 400;
+  }
+}
+
+.imageDecor {
+  position: absolute;
+  bottom: -$spacing-8;
+  right: -$spacing-8;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba($color-blue, 0.2);
+  border-radius: 50%;
+
+  @include tablet-down {
+    display: none;
+  }
+}
+
+.decorLine {
+  position: absolute;
+  left: 50%;
+  top: -60px;
+  bottom: 50%;
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba($color-blue, 0.3));
+}
+
+.decorDot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $color-blue;
+  box-shadow: 0 0 12px $color-blue;
+}
+
+.textSide {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+
+  .eyebrow {
+    display: block;
+  }
+
+  h2 {
+    margin-bottom: $spacing-2;
+  }
+}
+
+.eduCard {
+  margin-top: $spacing-4;
+  padding: $spacing-6;
+  @include card;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-2;
+  border-left: 2px solid $color-blue;
+}
+
+.eduTop {
+  @include flex-between;
+  margin-bottom: $spacing-2;
+}
+
+.eduLabel {
+  font-family: $font-mono;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $color-blue;
+}
+
+.eduPeriod {
+  font-family: $font-mono;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: $color-muted;
+}
+
+.eduDegree {
+  font-family: $font-heading;
+  font-size: $text-md;
+  font-weight: 600;
+  color: $color-ice;
+  letter-spacing: -0.01em;
+}
+
+.eduSpec {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-blue;
+  letter-spacing: 0.04em;
+}
+
+.eduInstitution {
+  font-family: $font-body;
+  font-size: $text-sm;
+  color: $color-muted;
+}

@@ -1,0 +1,365 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.joeWrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  font-family: $font-body;
+}
+
+// ── Floating Action Button ────────────────────────────────
+.triggerBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #101524 0%, #080c16 100%);
+  border: 1.5px solid rgba(250, 189, 47, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(250, 189, 47, 0.2);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    transform: translateY(-3px) scale(1.02);
+    border-color: #fabd2f;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.7), 0 0 28px rgba(250, 189, 47, 0.35);
+  }
+}
+
+.botAvatarWrap {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(250, 189, 47, 0.15);
+  border: 1.5px solid rgba(250, 189, 47, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 12px rgba(250, 189, 47, 0.3);
+}
+
+.botAvatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.triggerText {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.botName {
+  font-family: $font-heading;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fabd2f;
+  line-height: 1.1;
+}
+
+.botStatus {
+  font-family: $font-mono;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+}
+
+.pulseIndicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+}
+
+// ── Chat Modal Window ─────────────────────────────────────
+.chatWindow {
+  position: absolute;
+  bottom: 70px;
+  right: 0;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: min(490px, calc(100vh - 120px));
+  border-radius: 18px;
+  background: rgba(8, 12, 20, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(250, 189, 47, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 32px rgba(250, 189, 47, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  @include mobile {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+    max-width: none;
+    height: min(520px, calc(100vh - 32px));
+    z-index: 1001;
+  }
+}
+
+.chatHeader {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    span {
+      font-size: 10px;
+      font-family: $font-mono;
+      color: #fabd2f;
+      background: rgba(250, 189, 47, 0.12);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+  }
+}
+
+.subtext {
+  font-family: $font-mono;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.45);
+  margin: 2px 0 0;
+}
+
+.headerAvatarWrap {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(250, 189, 47, 0.15);
+  border: 1px solid rgba(250, 189, 47, 0.35);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+// ── Messages Stream ───────────────────────────────────────
+.messagesList {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &::-webkit-scrollbar {
+    width: 4px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: rgba(250, 189, 47, 0.2);
+    border-radius: 99px;
+  }
+}
+
+.messageRow {
+  display: flex;
+  gap: 8px;
+  max-width: 90%;
+
+  &.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+
+    .bubble {
+      background: linear-gradient(135deg, #438bff 0%, #3069c9 100%);
+      color: #ffffff;
+      border-radius: 14px 14px 2px 14px;
+      border: 1px solid rgba(67, 139, 255, 0.3);
+    }
+
+    .time {
+      text-align: right;
+    }
+  }
+
+  &.joe {
+    align-self: flex-start;
+
+    .bubble {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e5edff;
+      border-radius: 14px 14px 14px 2px;
+      border: 1px solid rgba(250, 189, 47, 0.2);
+    }
+  }
+}
+
+.msgAvatarWrap {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(250, 189, 47, 0.15);
+  border: 1px solid rgba(250, 189, 47, 0.3);
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bubbleCol {
+  display: flex;
+  flex-direction: column;
+}
+
+.bubble {
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.time {
+  font-family: $font-mono;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+  margin-top: 4px;
+  align-self: flex-end;
+}
+
+// ── Quick Suggested Prompts ───────────────────────────────
+.quickSuggestions {
+  padding: 0 16px 10px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  button {
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(250, 189, 47, 0.08);
+    border: 1px solid rgba(250, 189, 47, 0.25);
+    color: #fabd2f;
+    font-size: 11px;
+    font-family: $font-mono;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: rgba(250, 189, 47, 0.18);
+      border-color: #fabd2f;
+    }
+  }
+}
+
+// ── Input Form ────────────────────────────────────────────
+.chatInputForm {
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.inputField {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: #fff;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.2s ease;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  &:focus {
+    border-color: #fabd2f;
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.sendBtn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: none;
+  background: #fabd2f;
+  color: #05070b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: scale(1.05);
+    background: #ffcc4d;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}

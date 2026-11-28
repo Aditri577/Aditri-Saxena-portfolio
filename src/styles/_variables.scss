@@ -1,0 +1,67 @@
+// ============================================================
+// BEYOND THE SIGNAL — Design Tokens
+// ============================================================
+
+// ── Colors ────────────────────────────────────────────────
+$color-bg:        #05070b;
+$color-bg-alt:    #080b12;
+$color-surface:   #0c1018;
+$color-border:    rgba(199, 232, 255, 0.08);
+$color-border-active: rgba(67, 139, 255, 0.5);
+
+$color-text:      #e8f0ff;
+$color-muted:     rgba(199, 232, 255, 0.45);
+$color-ice:       #c7e8ff;
+
+// Colors
+$color-blue:   #438bff;   // primary accent
+$color-violet: #8270ff;   // secondary accent
+$color-red:    #ff4b6e;   // live / status dot
+
+// ── Typography ────────────────────────────────────────────
+$font-heading: 'Space Grotesk', system-ui, sans-serif;
+$font-body:    'Inter', system-ui, sans-serif;
+$font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+// ── Font Sizes ────────────────────────────────────────────
+$text-xs:   0.625rem;  // 10px
+$text-sm:   0.75rem;   // 12px
+$text-base: 0.875rem;  // 14px
+$text-md:   1rem;      // 16px
+$text-lg:   1.125rem;  // 18px
+$text-xl:   1.25rem;   // 20px
+$text-2xl:  1.5rem;    // 24px
+$text-3xl:  2rem;      // 32px
+$text-4xl:  2.5rem;    // 40px
+
+// ── Spacing ───────────────────────────────────────────────
+$spacing-1:  4px;
+$spacing-2:  8px;
+$spacing-3:  12px;
+$spacing-4:  16px;
+$spacing-5:  20px;
+$spacing-6:  24px;
+$spacing-8:  32px;
+$spacing-10: 40px;
+$spacing-12: 48px;
+$spacing-16: 64px;
+$spacing-20: 80px;
+$spacing-24: 96px;
+
+// ── Layout ────────────────────────────────────────────────
+$max-width:      1200px;
+$section-padding: 120px;
+
+// ── Transitions ───────────────────────────────────────────
+$transition-fast:   0.2s ease;
+$transition-normal: 0.35s ease;
+$transition-slow:   0.65s cubic-bezier(0.16, 1, 0.3, 1);
+
+// ── Z-index scale ─────────────────────────────────────────
+$z-below:   -1;
+$z-base:     0;
+$z-raised:   10;
+$z-overlay:  20;
+$z-nav:      30;
+$z-modal:    40;
+$z-top:      50;

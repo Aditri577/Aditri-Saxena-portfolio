@@ -1,0 +1,289 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.projects {
+  padding: $section-padding 0;
+  background: $color-bg-alt;
+}
+
+.header {
+  max-width: 640px;
+  margin-bottom: $spacing-16;
+
+  h2 { margin: $spacing-4 0; }
+}
+
+.subtitle {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-muted;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-6;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0;
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color $transition-normal, background $transition-normal;
+
+  &:hover {
+    border-color: rgba($color-blue, 0.5);
+    background: rgba($color-blue, 0.025);
+
+    .content { transform: translateX(8px); }
+    .visual { filter: brightness(1.15) saturate(1.2); transform: scale(1.025); }
+  }
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Even cards — visual on right
+.card:nth-child(even) {
+  grid-template-columns: 1.6fr 1fr;
+
+  .visual { order: 2; }
+  .content { order: 1; }
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    .visual { order: 1; }
+    .content { order: 2; }
+  }
+}
+
+.visual {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba($color-blue, 0.04);
+  border-right: 1px solid $color-border;
+  transition: filter $transition-normal, transform $transition-slow;
+  position: relative;
+  overflow: hidden;
+
+  .card:nth-child(even) & {
+    border-right: none;
+    border-left: 1px solid $color-border;
+  }
+
+  @include tablet-down {
+    border-right: none;
+    border-bottom: 1px solid $color-border;
+    min-height: 160px;
+  }
+}
+
+// Chart bars visual (Netflix)
+.chartBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  height: 80px;
+  padding: $spacing-5;
+
+  span {
+    display: block;
+    width: 10px;
+    border-radius: 3px 3px 0 0;
+    background: linear-gradient(180deg, $color-blue, rgba($color-blue, 0.3));
+    animation: bar-grow 1.6s ease-out forwards;
+    transform-origin: bottom;
+    opacity: 0;
+
+    @for $i from 1 through 6 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{0.1 * $i}s;
+      }
+    }
+  }
+}
+
+// Signal wave visual (Mental Health)
+.signalWave {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: $spacing-4;
+
+  span {
+    display: inline-block;
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba($color-blue, 0.3) 10%,
+      $color-blue 20%,
+      rgba($color-violet, 0.8) 35%,
+      $color-violet 50%,
+      rgba($color-blue, 0.6) 65%,
+      $color-blue 80%,
+      rgba($color-blue, 0.2) 90%,
+      transparent 100%
+    );
+    border-radius: 2px;
+    animation: wave-pulse 2s ease-in-out infinite;
+
+    @for $i from 1 through 8 {
+      &:nth-child(#{$i}) {
+        width: #{180 - ($i * 10)}px;
+        animation-delay: #{0.08 * $i}s;
+        opacity: #{1 - ($i * 0.1)};
+      }
+    }
+  }
+
+  small {
+    font-family: $font-mono;
+    font-size: 8px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: $color-blue;
+  }
+}
+
+// Match grid visual (SquadUP)
+.matchGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  position: relative;
+  padding: $spacing-5;
+
+  span {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba($color-blue, 0.12);
+    border: 1px solid rgba($color-blue, 0.25);
+    animation: node-pulse 2.4s ease-in-out infinite;
+
+    @for $i from 1 through 9 {
+      &:nth-child(#{$i}) { animation-delay: #{0.1 * $i}s; }
+    }
+  }
+}
+
+.matchLine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 30%, rgba($color-blue, 0.15) 50%, transparent 70%);
+}
+
+.content {
+  padding: $spacing-8;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-4;
+  transition: transform $transition-slow;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-4;
+}
+
+.number {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.14em;
+  color: $color-blue;
+}
+
+.category {
+  font-family: $font-mono;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-muted;
+}
+
+.title {
+  font-size: $text-2xl;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: $color-ice;
+  line-height: 1.1;
+}
+
+.desc {
+  font-size: $text-sm;
+  color: $color-muted;
+  line-height: 1.7;
+}
+
+.note {
+  font-family: $font-mono;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba($color-violet, 0.8);
+  padding: $spacing-2 $spacing-3;
+  border-left: 2px solid $color-violet;
+  background: rgba($color-violet, 0.06);
+  border-radius: 0 4px 4px 0;
+}
+
+.tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+}
+
+.techTag {
+  font-family: $font-mono;
+  font-size: 11px;
+  padding: 4px 9px;
+  border: 1px solid rgba($color-blue, 0.2);
+  border-radius: 3px;
+  color: $color-muted;
+  background: rgba($color-blue, 0.03);
+}
+
+.links {
+  display: flex;
+  gap: $spacing-5;
+  flex-wrap: wrap;
+  margin-top: $spacing-2;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-muted;
+  transition: color $transition-normal;
+
+  &:hover { color: $color-blue; }
+}
+
+@keyframes bar-grow {
+  from { transform: scaleY(0); opacity: 0; }
+  to   { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes wave-pulse {
+  0%, 100% { opacity: 0.5; transform: scaleX(0.95); }
+  50%       { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes node-pulse {
+  0%, 100% { background: rgba($color-blue, 0.12); border-color: rgba($color-blue, 0.25); }
+  50%       { background: rgba($color-blue, 0.22); border-color: rgba($color-blue, 0.5); }
+}

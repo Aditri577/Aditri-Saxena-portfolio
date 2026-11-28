@@ -1,0 +1,175 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: $z-nav;
+  padding: 20px $spacing-6;
+  @include flex-between;
+  transition: background 0.5s ease, border-color 0.5s ease, padding 0.4s ease;
+
+  &.scrolled {
+    background: rgba(5, 7, 11, 0.88);
+    border-bottom: 1px solid $color-border;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 14px $spacing-6;
+  }
+}
+
+.name {
+  font-family: $font-heading;
+  font-size: $text-sm;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-ice;
+  opacity: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $spacing-8;
+
+  @include tablet-down {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba($color-bg, 0.98);
+    flex-direction: column;
+    justify-content: center;
+    gap: $spacing-6;
+    z-index: $z-modal;
+
+    &.open {
+      display: flex;
+    }
+  }
+}
+
+.link {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-muted;
+  position: relative;
+  transition: color $transition-normal;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: $color-blue;
+    transition: width 0.3s ease;
+  }
+
+  &:hover {
+    color: $color-ice;
+
+    &::after {
+      width: 100%;
+    }
+  }
+
+  @include tablet-down {
+    font-size: $text-xl;
+    letter-spacing: 0;
+  }
+}
+
+.resumeBtn {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fabd2f;
+  border: 1px solid rgba(250, 189, 47, 0.45);
+  background: rgba(250, 189, 47, 0.08);
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: all $transition-normal;
+
+  &:hover {
+    background: rgba(250, 189, 47, 0.2);
+    border-color: #fabd2f;
+    box-shadow: 0 0 16px rgba(250, 189, 47, 0.25);
+  }
+}
+
+.cta {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-blue;
+  border: 1px solid rgba($color-blue, 0.4);
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: background $transition-normal, border-color $transition-normal;
+
+  &:hover {
+    background: rgba($color-blue, 0.1);
+    border-color: $color-blue;
+  }
+}
+
+.menuBtn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  z-index: calc(#{$z-modal} + 1);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+
+  @include tablet-down {
+    display: flex;
+  }
+
+  span {
+    display: block;
+    width: 24px;
+    height: 1.5px;
+    background: $color-ice;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  &.open {
+    span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+    }
+    span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+  }
+}
+
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  z-index: calc(#{$z-nav} + 1);
+  background: rgba($color-blue, 0.08);
+
+  span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, $color-blue, $color-violet);
+    width: 0%;
+    transition: width 0.1s linear;
+  }
+}

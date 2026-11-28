@@ -1,0 +1,296 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #04060a;
+  overflow: hidden;
+  padding: 110px 0 60px;
+}
+
+.canvas {
+  @include absolute-fill;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 48px;
+
+  @include tablet-down {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+}
+
+// ── Left Column ──────────────────────────────────────────
+.leftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  @include tablet-down {
+    align-items: center;
+    order: 2;
+  }
+}
+
+.badgeWrapper {
+  display: flex;
+
+  @include tablet-down {
+    justify-content: center;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(250, 189, 47, 0.45);
+  background: rgba(250, 189, 47, 0.08);
+  font-family: $font-mono;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fabd2f;
+  box-shadow: 0 0 20px rgba(250, 189, 47, 0.15);
+}
+
+.pulseDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fabd2f;
+  box-shadow: 0 0 10px #fabd2f;
+  animation: pulse-dot 1.8s ease-in-out infinite;
+}
+
+.nameTitle {
+  font-family: $font-heading;
+  font-size: clamp(3.2rem, 7vw, 6.2rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nameFirst {
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8);
+}
+
+.nameHighlight {
+  color: #fabd2f; // Energetic warm yellow accent inspired by reference
+  text-shadow: 0 0 32px rgba(250, 189, 47, 0.35);
+}
+
+.tagline {
+  font-family: $font-body;
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 400;
+  line-height: 1.5;
+  color: #d1dcff;
+  max-width: 520px;
+  margin-top: 8px;
+
+  @include tablet-down {
+    margin: 8px auto 0;
+  }
+}
+
+.accentWord {
+  color: #fabd2f;
+  font-weight: 600;
+}
+
+.socialGroup {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+
+  @include tablet-down {
+    justify-content: center;
+  }
+}
+
+.resumeHighlightBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1.5px solid #fabd2f;
+  background: rgba(250, 189, 47, 0.15);
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #fabd2f;
+  box-shadow: 0 0 20px rgba(250, 189, 47, 0.2);
+  transition: all 0.25s ease;
+
+  &:hover {
+    background: #fabd2f;
+    color: #05070b;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(250, 189, 47, 0.4);
+  }
+}
+
+.socialBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  font-family: $font-mono;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: #e8f0ff;
+  transition: all 0.25s ease;
+
+  &:hover {
+    border-color: #fabd2f;
+    background: rgba(250, 189, 47, 0.12);
+    color: #fabd2f;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(250, 189, 47, 0.2);
+  }
+}
+
+// ── Right Column: Circular Avatar ─────────────────────────
+.rightCol {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  @include tablet-down {
+    order: 1;
+  }
+}
+
+.avatarContainer {
+  position: relative;
+  width: clamp(260px, 34vw, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatarGlow {
+  position: absolute;
+  inset: -15%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(250, 189, 47, 0.28) 0%, rgba(250, 189, 47, 0.08) 45%, transparent 70%);
+  filter: blur(24px);
+  pointer-events: none;
+  animation: glow-pulse 4.5s ease-in-out infinite;
+}
+
+.avatarBorderRing {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  pointer-events: none;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.8), 0 0 30px rgba(250, 189, 47, 0.3);
+}
+
+.avatarInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: #fabd2f; // Distinctive backdrop color behind portrait like reference
+}
+
+.avatarImg {
+  object-fit: cover;
+  object-position: 50% 12%;
+  transform: scale(1.05);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+
+  .avatarContainer:hover & {
+    transform: scale(1.09);
+  }
+}
+
+// ── Scroll Indicator ──────────────────────────────────────
+.scrollDown {
+  margin: 40px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fabd2f;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  padding: 8px;
+
+  &:hover {
+    transform: translateY(4px);
+  }
+}
+
+.scrollIconWrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: scroll-bounce 2s ease-in-out infinite;
+
+  .scrollIcon:nth-child(2) {
+    margin-top: -12px;
+    opacity: 0.6;
+  }
+}
+
+// ── Keyframes ─────────────────────────────────────────────
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(8px); }
+}

@@ -1,0 +1,77 @@
+// ============================================================
+// BEYOND THE SIGNAL — SCSS Mixins
+// ============================================================
+
+@use 'variables' as *;
+
+// ── Responsive breakpoints ────────────────────────────────
+@mixin mobile {
+  @media (max-width: 639px) { @content; }
+}
+
+@mixin tablet {
+  @media (min-width: 640px) and (max-width: 1023px) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: 1024px) { @content; }
+}
+
+@mixin tablet-down {
+  @media (max-width: 1023px) { @content; }
+}
+
+@mixin mobile-up {
+  @media (min-width: 640px) { @content; }
+}
+
+// ── Reduced motion ────────────────────────────────────────
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) { @content; }
+}
+
+// ── Flex helpers ──────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+// ── Gradient helpers ──────────────────────────────────────
+@mixin blue-glow($opacity: 0.2) {
+  box-shadow: 0 0 40px rgba($color-blue, $opacity);
+}
+
+@mixin text-gradient {
+  background: linear-gradient(135deg, $color-blue 0%, $color-violet 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// ── Card surface ─────────────────────────────────────────
+@mixin card {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid $color-border;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+}
+
+// ── Transition presets ────────────────────────────────────
+@mixin smooth-transition($props...) {
+  transition-property: $props;
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+// ── Absolute fill ─────────────────────────────────────────
+@mixin absolute-fill {
+  position: absolute;
+  inset: 0;
+}

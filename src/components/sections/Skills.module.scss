@@ -1,0 +1,114 @@
+@use '@/styles/variables' as *;
+@use '@/styles/mixins' as *;
+
+.skills {
+  padding: $section-padding 0;
+  background: $color-bg;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($color-blue, 0.3), transparent);
+  }
+}
+
+.header {
+  max-width: 640px;
+  margin-bottom: $spacing-16;
+
+  h2 { margin: $spacing-4 0; }
+}
+
+.subtitle {
+  font-size: $text-base;
+  color: $color-muted;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-6;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  position: relative;
+  padding: $spacing-8;
+  @include card;
+  overflow: hidden;
+  transition: border-color $transition-normal, transform $transition-slow;
+  cursor: default;
+
+  &:hover {
+    border-color: rgba($color-blue, 0.5);
+    transform: translateY(-4px);
+
+    .cardGlow { opacity: 1; }
+  }
+}
+
+.cardNum {
+  display: block;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.16em;
+  color: $color-blue;
+  margin-bottom: $spacing-5;
+}
+
+.cardTitle {
+  font-size: $text-2xl;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: $spacing-3;
+}
+
+.cardDesc {
+  font-size: $text-sm;
+  color: $color-muted;
+  line-height: 1.65;
+  margin-bottom: $spacing-6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-2;
+}
+
+.tag {
+  font-family: $font-mono;
+  font-size: 11px;
+  padding: 5px 10px;
+  border: 1px solid rgba($color-blue, 0.2);
+  border-radius: 3px;
+  color: $color-ice;
+  letter-spacing: 0.06em;
+  background: rgba($color-blue, 0.04);
+  transition: border-color $transition-fast, background $transition-fast;
+
+  .card:hover & {
+    border-color: rgba($color-blue, 0.4);
+    background: rgba($color-blue, 0.08);
+  }
+}
+
+.cardGlow {
+  position: absolute;
+  inset: auto -10% -65%;
+  height: 150px;
+  background: radial-gradient(ellipse, rgba($color-blue, 0.28), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
